@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scopriamo Michelangelo Buonarroti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===================================================
+           DESIGN INCLUSIVO PER DSA, ADHD, SPETTRO AUTISTICO
+           ===================================================
+           - Font Nunito: Sans-serif arrotondato, alta leggibilità
+           - Interlinea 1.7, letter-spacing ampio
+           - Contrasto morbido (no nero puro su bianco puro)
+           - Colori pastello calmanti, palette prevedibile
+           - Testi centrati come richiesto
+           - Animazioni dolci e mai automatiche
+           - Navigazione da tastiera completa
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', 'Verdana', sans-serif;
+            background: linear-gradient(135deg, #E8F0FE 0%, #F3E8FF 50%, #FFF0E6 100%);
+            background-attachment: fixed;
+            color: #2D3748;
+            min-height: 100vh;
+            font-size: 18px;
+            line-height: 1.7;
+            letter-spacing: 0.4px;
+        }
+
+        /* ========== DECORAZIONI DI SFONDO ========== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 35px 30px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 2px solid rgba(167, 139, 250, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🎨';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 2.5rem;
+            opacity: 0.2;
+        }
+
+        header::after {
+            content: '🗿';
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 2.5rem;
+            opacity: 0.2;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6C63FF, #E040FB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #5A67D8;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .istruzioni {
+            font-size: 1.05rem;
+            color: #4A5568;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* ========== TITOLI DI SEZIONE ========== */
+        .section-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #4C51BF;
+            margin: 50px 0 10px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #6C63FF, #E040FB);
+            border-radius: 4px;
+            margin: 10px auto 0;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        /* ========== GRIGLIA FLASHCARDS ========== */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        /* ========== SINGOLA FLASHCARD ========== */
+        .card {
+            background: transparent;
+            height: 270px;
+            perspective: 1200px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card:focus-visible {
+            outline: 4px solid #F59E0B;
+            outline-offset: 4px;
+            border-radius: 20px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 20px;
+        }
+
+        .card.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* ---- COLORI PER CATEGORIA ---- */
+        /* Categoria: Vita */
+        .card--vita .card-front {
+            background: linear-gradient(145deg, #EBF4FF, #C3DAFE);
+            border: 3px solid #90B4F8;
+        }
+
+        .card--vita .card-back {
+            background: linear-gradient(145deg, #C3DAFE, #EBF4FF);
+            border: 3px solid #90B4F8;
+        }
+
+        /* Categoria: Contesto */
+        .card--contesto .card-front {
+            background: linear-gradient(145deg, #F0FFF4, #C6F6D5);
+            border: 3px solid #68D391;
+        }
+
+        .card--contesto .card-back {
+            background: linear-gradient(145deg, #C6F6D5, #F0FFF4);
+            border: 3px solid #68D391;
+        }
+
+        /* Categoria: Opere */
+        .card--opera .card-front {
+            background: linear-gradient(145deg, #FEFCBF, #FEFCE8);
+            border: 3px solid #F6E05E;
+        }
+
+        .card--opera .card-back {
+            background: linear-gradient(145deg, #FEFCE8, #FEFCBF);
+            border: 3px solid #F6E05E;
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            color: #5A67D8;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2D3748;
+            margin: 0;
+        }
+
+        .flip-hint {
+            font-size: 0.85rem;
+            color: #A0AEC0;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            text-align: center;
+        }
+
+        .card-back p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        strong {
+            color: #C53030;
+            font-weight: 700;
+            background-color: rgba(254, 215, 215, 0.45);
+            padding: 1px 5px;
+            border-radius: 5px;
+        }
+
+        /* ========== SEPARATORE DECORATIVO ========== */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 55px 0 10px;
+            color: #A0AEC0;
+            font-size: 1.5rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.3), transparent);
+        }
+
+        /* ========== SEZIONE ESERCIZI ========== */
+        .exercise-section {
+            margin-top: 20px;
+            padding: 35px 30px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 2px solid rgba(104, 211, 145, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+        }
+
+        .exercise-intro {
+            text-align: center;
+            font-size: 1.05rem;
+            color: #4A5568;
+            max-width: 580px;
+            margin: 0 auto 30px;
+        }
+
+        /* ---- Esercizio di Corrispondenza ---- */
+        .match-game {
+            display: flex;
+            flex-direction: column;
+            /* Colonna per mobile first */
+            gap: 30px;
+            align-items: center;
+        }
+
+        @media (min-width: 700px) {
+            .match-game {
+                flex-direction: row;
+                /* Fianco a fianco su desktop */
+                justify-content: center;
+                align-items: flex-start;
+            }
+        }
+
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 260px;
+            flex: 1;
+            max-width: 380px;
+        }
+
+        .match-column-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #4C51BF;
+            margin-bottom: 6px;
+        }
+
+        .match-item {
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            user-select: none;
+            border: 3px solid transparent;
+        }
+
+        .match-item:focus-visible {
+            outline: 4px solid #F59E0B;
+            outline-offset: 3px;
+        }
+
+        /* Domande (colonna sinistra) */
+        .match-question {
+            background: #EBF4FF;
+            border-color: #90B4F8;
+            color: #2B6CB0;
+        }
+
+        .match-question:hover {
+            background: #D4E5FF;
+            transform: scale(1.03);
+        }
+
+        .match-question.selected {
+            background: #4C51BF;
+            color: #fff;
+            border-color: #4C51BF;
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(76, 81, 191, 0.3);
+        }
+
+        /* Risposte (colonna destra) */
+        .match-answer {
+            background: #FEFCE8;
+            border-color: #F6E05E;
+            color: #744210;
+        }
+
+        .match-answer:hover {
+            background: #FDF9C4;
+            transform: scale(1.03);
+        }
+
+        .match-answer.selected {
+            background: #D69E2E;
+            color: #fff;
+            border-color: #D69E2E;
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(214, 158, 46, 0.3);
+        }
+
+        /* Feedback: corretto / errato */
+        .match-item.correct {
+            background: #C6F6D5 !important;
+            border-color: #38A169 !important;
+            color: #22543D !important;
+            pointer-events: none;
+            transform: scale(1);
+            box-shadow: none;
+        }
+
+        .match-item.wrong {
+            animation: shake 0.45s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-6px);
+            }
+
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        /* Bottoni azione */
+        .exercise-actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin: 6px;
+        }
+
+        .btn:focus-visible {
+            outline: 4px solid #F59E0B;
+            outline-offset: 3px;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #667EEA, #764BA2);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(118, 75, 162, 0.3);
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+        }
+
+        /* Messaggio risultato */
+        .result-message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-height: 40px;
+            transition: opacity 0.3s ease;
+        }
+
+        .result-message.hidden {
+            opacity: 0;
+        }
+
+        /* Contatore punteggio */
+        .score-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #4C51BF;
+        }
+
+        .score-bar .score-num {
+            background: linear-gradient(135deg, #667EEA, #764BA2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.4rem;
+        }
+
+        /* ========== FOOTER DECORATIVO ========== */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 18px;
+            font-size: 0.9rem;
+            color: #A0AEC0;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .card {
+                height: 290px;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .match-column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- ============ HEADER ============ -->
+        <header>
+            <h1>✨ Scopriamo Michelangelo Buonarroti ✨</h1>
+            <p class="subtitle">Scultore · Pittore · Architetto · Genio del Rinascimento</p>
+            <p class="istruzioni">
+                Clicca su una carta (o premi Invio) per girarla e scoprire<br>
+                la vita e le opere di un artista straordinario!
+            </p>
+        </header>
+
+        <!-- ============ SEZIONE: VITA ============ -->
+        <h2 class="section-title">🧑 La sua Vita</h2>
+        <p class="section-subtitle">Chi era Michelangelo e com'era il suo carattere</p>
+
+        <div class="grid-container" aria-label="Carte sulla vita di Michelangelo">
+
+            <!-- Carta 1 -->
+            <article class="card card--vita" tabindex="0" onclick="flipCard(this)" onkeydown="handleKey(event, this)"
+                aria-live="polite">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-badge">Vita</span>
+                        <span class="card-icon">👨‍🎨</span>
+                        <h3 class="card-title">Chi era Michelangelo?</h3>
+                        <span class="flip-hint">↺ Clicca per girare</span>
+                    </div>
+                    <div class="card-back" aria-hidden="true">
+                        <p>
+                            Michelangelo Buonarroti è stato un grandissimo <strong>scultore</strong>,
+                            <strong>pittore</strong> e <strong>architetto</strong> italiano.<br><br>
+                            È nato nel <strong>1475</strong> ed è vissuto quasi <strong>89 anni</strong>!
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carta 2 -->
+            <article class="card card--vita" tabindex="0" onclick="flipCard(this)" onkeydown="handleKey(event, this)"
+                aria-live="polite">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-badge">Vita</span>
+                        <span class="card-icon">🧒</span>
+                        <h3 class="card-title">La sua infanzia</h3>
+                        <span class="flip-hint">↺ Clicca per girare</span>
+                    </div>
+                    <div class="card-back" aria-hidden="true">
+                        <p>
+                            È nato a <strong>Caprese</strong>, vicino ad Arezzo, ma è cresciuto a
+                            <strong>Firenze</strong>.<br><br>
+                            Da piccolo amava disegnare più di ogni altra cosa e a soli 13 anni entrò nella
+                            <strong>bottega</strong> del pittore Ghirlandaio.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carta 3 -->
+            <article class="card card--vita" tabindex="0" onclick="flipCard(this)" onkeydown="handleKey(event, this)"
+                aria-live="polite">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-badge">Vita</span>
+                        <span class="card-icon">🧠</span>
+                        <h3 class="card-title">Il suo carattere</h3>
+                        <span class="flip-hint">↺ Clicca per girare</span>
+                    </div>
+                    <div class="card-back" aria-hidden="true">
+                        <p>
+                            Era un grande <strong>perfezionista</strong>: voleva che ogni dettaglio fosse
+                            perfetto.<br><br>
+                            Amava lavorare da solo, in silenzio. Era <strong>solitario</strong>, ma dotato di una
+                            concentrazione straordinaria.
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- ============ SEZIONE: CONTESTO STORICO ============ -->
+        <h2 class="section-title">🏛️ Il Contesto Storico</h2>
+        <p class="section-subtitle">Il periodo in cui è vissuto e le idee di quell'epoca</p>
+
+        <div class="grid-container" aria-label="Carte sul contesto storico">
+
+            <!-- Carta 4 -->
+            <article class="card card--contesto" tabindex="0" onclick="flipCard(this)"
+                onkeydown="handleKey(event, this)" aria-live="polite">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-badge">Contesto</span>
+                        <span class="card-icon">🌅</span>
+                        <h3 class="card-title">Il Rinascimento</h3>
+                        <span class="flip-hint">↺ Clicca per girare</span>
+                    </div>
+                    <div class="card-back" aria-hidden="true">
+                        <p>
+                            Ha vissuto in un periodo chiamato <strong>Rinascimento</strong> (cioè "rinascita").<br><br>
+                            Le persone ricominciavano a studiare la <strong>natura</strong>, la <strong>scienza</strong>
+                            e a creare arte bellissima, piena di luce e armonia.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carta 5 -->
+            <article class="card card--contesto" tabindex="0" onclick="flipCard(this)"
+                onkeydown="handleKey(event, this)" aria-live="polite">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-badge">Contesto</span>
+                        <span class="card-icon">🏰</span>
+                        <h3 class="card-title">Firenze e i Medici</h3>
+                        <span class="flip-hint">↺ Clicca per girare</span>
+                    </div>
+                    <div class="card-back" aria-hidden="true">
+                        <p>
+                            <strong>Firenze</strong> era la capitale dell'arte e della cultura.<br><br>
+                            La potente famiglia dei <strong>Medici</strong> sosteneva e pagava gli artisti. Il giovane
+                            Michelangelo studiò nel loro giardino di scultura!
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- ============ SEZIONE: OPERE ============ -->
+        <h2 class="section-title">🖼️ Le Opere Più Famose</h2>
+        <p class="section-subtitle">I capolavori che lo hanno reso immortale</p>
+
+        <div class="grid-container" aria-label="Carte sulle opere di Michelangelo">
+
+            <!-- Carta 6 -->
+            <article class="card card--opera" tabindex="0" onclick="flipCard(this)" onkeydown="handleKey(event, this)"
+                aria-live="polite">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-badge">Opera</span>
+                        <span class="card-icon">🗿</span>
+                        <h3 class="card-title">Il David</h3>
+                        <span class="flip-hint">↺ Clicca per girare</span>
+                    </div>
+                    <div class="card-back" aria-hidden="true">
+                        <p>
+                            La sua statua più famosa: alta più di <strong>5 metri</strong>!<br><br>
+                            Rappresenta un giovane <strong>coraggioso</strong>, scolpito da un unico, gigantesco blocco
+                            di <strong>marmo bianco</strong>.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carta 7 -->
+            <article class="card card--opera" tabindex="0" onclick="flipCard(this)" onkeydown="handleKey(event, this)"
+                aria-live="polite">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-badge">Opera</span>
+                        <span class="card-icon">🎨</span>
+                        <h3 class="card-title">La Cappella Sistina</h3>
+                        <span class="flip-hint">↺ Clicca per girare</span>
+                    </div>
+                    <div class="card-back" aria-hidden="true">
+                        <p>
+                            Si trova a <strong>Roma</strong>, in Vaticano. Michelangelo ha dipinto da solo l'intero
+                            <strong>soffitto</strong>!<br><br>
+                            Ha lavorato per <strong>4 anni</strong> su un'impalcatura altissima, disegnando centinaia di
+                            figure perfette.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carta 8 -->
+            <article class="card card--opera" tabindex="0" onclick="flipCard(this)" onkeydown="handleKey(event, this)"
+                aria-live="polite">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-badge">Opera</span>
+                        <span class="card-icon">🤍</span>
+                        <h3 class="card-title">La Pietà</h3>
+                        <span class="flip-hint">↺ Clicca per girare</span>
+                    </div>
+                    <div class="card-back" aria-hidden="true">
+                        <p>
+                            Una scultura di <strong>marmo</strong> che mostra Maria e Gesù.<br><br>
+                            È famosa per la sua <strong>dolcezza</strong>. È l'unica opera su cui Michelangelo ha
+                            <strong>inciso la sua firma</strong>!
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- ============ SEPARATORE ============ -->
+        <div class="divider">📝</div>
+
+        <!-- ============ SEZIONE ESERCIZI ============ -->
+        <h2 class="section-title">🧩 Mettiti alla Prova!</h2>
+        <p class="section-subtitle">Collega ogni domanda alla risposta giusta</p>
+
+        <section class="exercise-section" aria-label="Esercizio di corrispondenza">
+
+            <p class="exercise-intro">
+                <strong>Come si gioca:</strong><br>
+                1️⃣ Clicca su una <strong>domanda</strong> a sinistra<br>
+                2️⃣ Poi clicca sulla <strong>risposta</strong> giusta a destra<br>
+                Se è corretto, diventeranno verdi! 🎉
+            </p>
+
+            <div class="score-bar">
+                ⭐ Risposte corrette: <span class="score-num" id="scoreDisplay">0</span> / <span
+                    class="score-num">5</span>
+            </div>
+
+            <div class="match-game" id="matchGame">
+
+                <!-- COLONNA DOMANDE -->
+                <div class="match-column" id="questionsColumn">
+                    <div class="match-column-title">📘 Domande</div>
+                    <!-- Verranno generate da JavaScript -->
+                </div>
+
+                <!-- COLONNA RISPOSTE -->
+                <div class="match-column" id="answersColumn">
+                    <div class="match-column-title">📗 Risposte</div>
+                    <!-- Verranno generate da JavaScript -->
+                </div>
+
+            </div>
+
+            <div class="result-message hidden" id="resultMessage"></div>
+
+            <div class="exercise-actions">
+                <button class="btn btn-reset" onclick="resetGame()" aria-label="Ricomincia il gioco">🔄
+                    Ricomincia</button>
+            </div>
+
+        </section>
+
+        <footer>
+            Flashcard didattiche · Michelangelo Buonarroti · Progettato per l'apprendimento inclusivo 💜
+        </footer>
+
+    </div>
+
+    <script>
+        /* ===========================================
+           FLASHCARD FLIP
+           =========================================== */
+        function flipCard(el) {
+            el.classList.toggle('is-flipped');
+            const isFlipped = el.classList.contains('is-flipped');
+            const front = el.querySelector('.card-front');
+            const back = el.querySelector('.card-back');
+            front.setAttribute('aria-hidden', isFlipped ? 'true' : 'false');
+            back.setAttribute('aria-hidden', isFlipped ? 'false' : 'true');
+        }
+
+        function handleKey(e, el) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                flipCard(el);
+            }
+        }
+
+        /* ===========================================
+           ESERCIZIO DI CORRISPONDENZA
+           ===========================================
+           Dati strutturati così che sia facile aggiungere / modificare domande.
+           Le risposte vengono mescolate casualmente ogni partita.
+        */
+        const matchPairs = [
+            {
+                question: "In che anno è nato Michelangelo?",
+                answer: "1475"
+            },
+            {
+                question: "Come si chiama il periodo storico in cui è vissuto?",
+                answer: "Rinascimento"
+            },
+            {
+                question: "Quale statua alta 5 metri ha scolpito?",
+                answer: "Il David"
+            },
+            {
+                question: "Dove si trova la Cappella Sistina?",
+                answer: "A Roma, in Vaticano"
+            },
+            {
+                question: "La Pietà è l'unica opera con la sua...",
+                answer: "Firma"
+            }
+        ];
+
+        let selectedQuestion = null;
+        let score = 0;
+
+        /* Mescola un array (Fisher - Yates) */
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function buildGame() {
+            const qCol = document.getElementById('questionsColumn');
+            const aCol = document.getElementById('answersColumn');
+
+            // Pulisci (mantieni il titolo)
+            qCol.querySelectorAll('.match-item').forEach(el => el.remove());
+            aCol.querySelectorAll('.match-item').forEach(el => el.remove());
+
+            // Domande in ordine, risposte mescolate
+            const shuffledAnswers = shuffle(matchPairs);
+
+            matchPairs.forEach((pair, i) => {
+                const qEl = document.createElement('div');
+                qEl.className = 'match-item match-question';
+                qEl.tabIndex = 0;
+                qEl.textContent = pair.question;
+                qEl.dataset.pairId = i;
+                qEl.setAttribute('role', 'button');
+                qEl.setAttribute('aria-label', 'Domanda: ' + pair.question);
+                qEl.addEventListener('click', () => selectQuestion(qEl));
+                qEl.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectQuestion(qEl); }
+                });
+                qCol.appendChild(qEl);
+            });
+
+            shuffledAnswers.forEach((pair) => {
+                const origIndex = matchPairs.indexOf(pair);
+                const aEl = document.createElement('div');
+                aEl.className = 'match-item match-answer';
+                aEl.tabIndex = 0;
+                aEl.textContent = pair.answer;
+                aEl.dataset.pairId = origIndex;
+                aEl.setAttribute('role', 'button');
+                aEl.setAttribute('aria-label', 'Risposta: ' + pair.answer);
+                aEl.addEventListener('click', () => selectAnswer(aEl));
+                aEl.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAnswer(aEl); }
+                });
+                aCol.appendChild(aEl);
+            });
+        }
+
+        function selectQuestion(el) {
+            if (el.classList.contains('correct')) return;
+            // De-seleziona la precedente
+            document.querySelectorAll('.match-question.selected').forEach(q => q.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedQuestion = el;
+        }
+
+        function selectAnswer(el) {
+            if (el.classList.contains('correct')) return;
+            if (!selectedQuestion) {
+                // Nessuna domanda selezionata: feedback gentile
+                showResult("Prima scegli una domanda a sinistra! 👈", "#E53E3E");
+                return;
+            }
+
+            const qId = selectedQuestion.dataset.pairId;
+            const aId = el.dataset.pairId;
+
+            if (qId === aId) {
+                // CORRETTO
+                selectedQuestion.classList.remove('selected');
+                selectedQuestion.classList.add('correct');
+                el.classList.add('correct');
+                score++;
+                document.getElementById('scoreDisplay').textContent = score;
+                selectedQuestion = null;
+
+                if (score === matchPairs.length) {
+                    showResult("🎉 Fantastico! Hai completato tutto! Sei un GENIO come Michelangelo! 🎉", "#38A169");
+                } else {
+                    showResult("✅ Bravissimo! Continua così!", "#38A169");
+                }
+            } else {
+                // ERRATO: vibrazione dolce, nessun tono punitivo (inclusività ADHD / autismo)
+                el.classList.add('wrong');
+                setTimeout(() => el.classList.remove('wrong'), 500);
+                showResult("Riprova! Guarda bene le carte sopra per un aiuto 🔍", "#DD6B20");
+            }
+        }
+
+        function showResult(text, color) {
+            const msg = document.getElementById('resultMessage');
+            msg.textContent = text;
+            msg.style.color = color;
+            msg.classList.remove('hidden');
+            // Accessibilità: annuncia il risultato
+            msg.setAttribute('role', 'alert');
+        }
+
+        function resetGame() {
+            score = 0;
+            selectedQuestion = null;
+            document.getElementById('scoreDisplay').textContent = '0';
+            document.getElementById('resultMessage').classList.add('hidden');
+            buildGame();
+        }
+
+        // Avvia il gioco al caricamento
+        buildGame();
+    </script>
+</body>
+
+</html>
